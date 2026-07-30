@@ -11,6 +11,7 @@ from utils.load_results import load_results
 
 from dashboard.metrics import show_metrics
 from dashboard.charts import create_bar_chart
+from dashboard.comparison import show_summary
 
 
 # ----------------------------------------------------
@@ -187,3 +188,5 @@ if not history.empty:
 else:
 
     st.info("No benchmark results available yet.")
+
+show_summary(history)

@@ -1,13 +1,17 @@
 import os
 import pandas as pd
+from pandas.errors import EmptyDataError
 
 CSV_FILE = "benchmark_results/results.csv"
 
 
 def load_results():
 
-    if os.path.exists(CSV_FILE):
+    if not os.path.exists(CSV_FILE):
+        return pd.DataFrame()
 
+    try:
         return pd.read_csv(CSV_FILE)
 
-    return pd.DataFrame()
+    except EmptyDataError:
+        return pd.DataFrame()

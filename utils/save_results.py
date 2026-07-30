@@ -10,7 +10,7 @@ def save_result(result):
 
     df = pd.DataFrame([result])
 
-    if os.path.exists(CSV_FILE):
+    if os.path.exists(CSV_FILE) and os.path.getsize(CSV_FILE) > 0:
 
         df.to_csv(
             CSV_FILE,
