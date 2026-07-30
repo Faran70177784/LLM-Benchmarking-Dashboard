@@ -1,10 +1,10 @@
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
-
+import streamlit as st
 
 _loaded_models = {}
 
-
+@st.cache_resource
 def load_model(model_name):
     if model_name in _loaded_models:
         return _loaded_models[model_name]

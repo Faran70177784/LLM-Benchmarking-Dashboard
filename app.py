@@ -13,7 +13,6 @@ from dashboard.metrics import show_metrics
 from dashboard.charts import create_bar_chart
 from dashboard.comparison import show_summary
 
-
 # ----------------------------------------------------
 # Page Configuration
 # ----------------------------------------------------
@@ -24,13 +23,29 @@ st.set_page_config(
 )
 
 # ----------------------------------------------------
+# Load CSS file
+# ----------------------------------------------------
+
+def load_css():
+    with open("styles.css") as f:
+        st.markdown(
+            f"<style>{f.read()}</style>",
+            unsafe_allow_html=True
+        )
+
+load_css()
+
+# ----------------------------------------------------
 # Title
 # ----------------------------------------------------
 st.title("🤖 LLM Benchmarking Dashboard")
 
-st.write(
-    "Compare open-source Large Language Models based on inference performance."
+st.caption(
+    "Benchmark and compare open-source Large Language Models "
+    "using latency, memory usage, and generation speed."
 )
+
+st.divider()
 
 # ----------------------------------------------------
 # Sidebar
@@ -66,7 +81,7 @@ prompt = st.text_area(
 # ----------------------------------------------------
 if st.button("🚀 Generate"):
 
-    with st.spinner("Loading model... Please wait."):
+    with st.spinner("Loading model and generating response..."):
 
         tokenizer, model = load_model(
             MODELS[model_name]
@@ -91,7 +106,8 @@ if st.button("🚀 Generate"):
 
     st.subheader("📝 Generated Response")
 
-    st.write(result["response"])
+    with st.container():
+        st.write(result["response"])
 
     # -----------------------
     # Metrics
@@ -190,3 +206,34 @@ else:
     st.info("No benchmark results available yet.")
 
 show_summary(history)
+
+if st.button("🗑️ Clear Benchmark History"):
+
+    import os
+
+    if os.path.exists("benchmark_results/results.csv"):
+        os.remove("benchmark_results/results.csv")
+
+    st.rerun()
+
+st.divider()
+
+st.info(
+    """
+**Project:** LLM Benchmarking Dashboard
+
+**Developed Using**
+- Python
+- Streamlit
+- Hugging Face Transformers
+- PyTorch
+- Plotly
+
+This dashboard benchmarks open-source Large Language Models
+using latency, memory usage, and inference speed.
+"""
+)
+
+st.caption(
+    "Developed by Syed Faran Ali • LLM Benchmarking Dashboard • 2026"
+)

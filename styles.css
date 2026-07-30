@@ -1,0 +1,33 @@
+/* Main container */
+.main {
+    padding-top: 1rem;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: #f8f9fa;
+    border: 1px solid #dfe6e9;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Buttons */
+.stButton > button {
+    width: 100%;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #f5f7fa;
+}
+
+/* Charts */
+div[data-testid="stPlotlyChart"] {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px;
+}
