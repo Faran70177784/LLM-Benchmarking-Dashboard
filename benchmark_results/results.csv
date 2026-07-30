@@ -1,0 +1,5 @@
+Model,Prompt,Latency,Memory_MB,Tokens,Tokens_Per_Second
+Qwen2.5,Explain Artificial Intelligence.,15.03,1422.11,80,5.32
+TinyLlama,Explain Artificial Intelligence.,9.69,2323.21,1,0.1
+TinyLlama,Explain Artificial Intelligence and its real-world applications in simple terms.,20.87,542.35,1,0.05
+TinyLlama,Explain Artificial Intelligence.,13.04,2145.5,1,0.08

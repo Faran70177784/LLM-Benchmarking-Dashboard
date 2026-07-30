@@ -1,33 +1,108 @@
-/* Main container */
+/* =========================================
+   LLM Benchmarking Dashboard
+   Professional Custom Styles
+   ========================================= */
+
+/* Main App Container */
 .main {
-    padding-top: 1rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
 
-/* Metric cards */
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #f7f9fc;
+    border-right: 1px solid #e6e9ef;
+}
+
+/* Metric Cards */
 div[data-testid="stMetric"] {
-    background-color: #f8f9fa;
-    border: 1px solid #dfe6e9;
-    border-radius: 12px;
-    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e6e9ef;
+    border-radius: 14px;
+    padding: 18px;
     text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
 }
 
 /* Buttons */
 .stButton > button {
     width: 100%;
     border-radius: 10px;
-    font-weight: bold;
-    padding: 10px;
+    font-weight: 600;
+    padding: 0.7rem;
+    border: none;
+    transition: all 0.2s ease;
 }
 
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #f5f7fa;
+.stButton > button:hover {
+    transform: translateY(-1px);
 }
 
-/* Charts */
-div[data-testid="stPlotlyChart"] {
-    border: 1px solid #ddd;
+/* Text Area */
+textarea {
+    border-radius: 10px !important;
+}
+
+/* Select Box */
+div[data-baseweb="select"] {
+    border-radius: 10px;
+}
+
+/* DataFrame */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #e6e9ef;
     border-radius: 12px;
-    padding: 10px;
+    overflow: hidden;
+}
+
+/* Plotly Charts */
+div[data-testid="stPlotlyChart"] {
+    background: #ffffff;
+    border: 1px solid #e6e9ef;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Info Boxes */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* Horizontal Divider */
+hr {
+    border: none;
+    border-top: 1px solid #e6e9ef;
+    margin: 1.5rem 0;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* Caption */
+[data-testid="stCaptionContainer"] {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* Download Button */
+div.stDownloadButton > button {
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
 }
